@@ -61,6 +61,7 @@ export const WORDS: Record<string, Word[]> = {
     { display: "エンジニアだもん", reading: "えんじにあだもん" },
     { display: "ロボティックス", reading: "ろぼてぃっくす" },
     { display: "dの前日", reading: "dのぜんじつ" },
+    { display: "事変ネキ", reading: "じへんねき" },
     { display: "二枚舌外交の破綻", reading: "にまいじたがいこうのはたん" },
     { display: "ロボカップは祭りだ", reading: "ろぼかっぷはまつりだ" },
     { display: "砂丘をさおかとよむ", reading: "さきゅうをさおかとよむ" }
@@ -72,7 +73,6 @@ export const WORDS: Record<string, Word[]> = {
     { display: "喧嘩を売るならこっちも買うけど", reading: "けんかをうるならこっちもかうけど" },
     { display: "魔改造トーマス", reading: "まかいぞうとーます" },
     { display: "業界狭いな", reading: "ぎょうかいせまいな" },
-    { display: "吉住事変", reading: "よしずみじへん" },
     { display: "論点をずらしている", reading: "ろんてんをずらしている" },
     { display: "技術者倫理の失敗作", reading: "ぎじゅつしゃりんりのしっぱいさく" },
     { display: "月がきれいですねどの月ですか", reading: "つきがきれいですねどのつきですか" },
