@@ -54,7 +54,7 @@ body {
   z-index: 10;
   width: 100%;
   max-width: 1040px;
-  padding: 1.5rem 1.75rem 2.5rem;
+  padding: 0.75rem 1.5rem 1rem;
   margin: auto;
 }
 
@@ -81,7 +81,7 @@ body {
 .top-control-bar {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 1rem;
+  margin-bottom: 0.55rem;
 }
 
 /* ---- 共通リベット（鋲） ---- */
@@ -116,7 +116,6 @@ body {
     inset 0 -3px 12px rgba(0, 0, 0, 0.7),
     0 20px 45px rgba(0, 0, 0, 0.78),
     0 0 0 1px #14110c;
-  animation: panelMount 0.38s ease-out;
 }
 
 .factory-panel::before {
@@ -316,7 +315,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.5rem 1.05rem;
+  padding: 0.35rem 0.9rem;
   border-radius: 8px;
   border: 2px solid #7d5b24;
   background: linear-gradient(180deg, #353841 0%, #1d1f25 100%);
@@ -393,7 +392,7 @@ body {
 
 /* ---- プレイ画面：コンソール・パトランプ・排気パイプ ---- */
 .play-console {
-  padding: 1.65rem 2.2rem 1.75rem;
+  padding: 1rem 1.8rem 1.05rem;
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -445,7 +444,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.65rem;
 }
 
 .console-badge {
@@ -509,15 +508,15 @@ body {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.4rem;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .dashboard-center {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.5rem;
 }
 
 .nixie-row {
@@ -597,8 +596,8 @@ body {
 }
 
 .pressure-gauge-sm .gauge-casing {
-  width: 124px;
-  height: 124px;
+  width: 116px;
+  height: 116px;
 }
 
 .gauge-casing {
@@ -764,19 +763,19 @@ body {
 }
 
 .nixie-md .nixie-slot {
-  width: 32px;
-  height: 44px;
+  width: 28px;
+  height: 38px;
 }
 .nixie-md .nixie-digit {
-  font-size: 1.85rem;
+  font-size: 1.55rem;
 }
 
 .nixie-lg .nixie-slot {
-  width: 40px;
-  height: 54px;
+  width: 34px;
+  height: 46px;
 }
 .nixie-lg .nixie-digit {
-  font-size: 2.4rem;
+  font-size: 2rem;
 }
 
 .nixie-danger .nixie-digit {
@@ -816,7 +815,7 @@ body {
 .conveyor-stage {
   position: relative;
   border-radius: 12px;
-  padding: 0.65rem 0.9rem;
+  padding: 0.45rem 0.75rem;
   background: #101114;
   border: 2px solid #4c4132;
   box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.9);
@@ -825,15 +824,15 @@ body {
 
 .conveyor-belt {
   position: relative;
-  height: 16px;
+  height: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .conveyor-roller {
-  width: 16px;
-  height: 16px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   flex-shrink: 0;
   background: conic-gradient(#a77b30, #402d11, #c99944, #402d11, #a77b30);
@@ -843,7 +842,7 @@ body {
 
 .conveyor-tread {
   flex: 1;
-  height: 10px;
+  height: 8px;
   border-radius: 4px;
   border: 1px solid #3c362c;
   background: repeating-linear-gradient(
@@ -882,8 +881,8 @@ body {
 
 .word-plate {
   position: relative;
-  margin: 0.65rem 0;
-  padding: 1.55rem 1.75rem 1.45rem;
+  margin: 0.45rem 0;
+  padding: 0.95rem 1.35rem 0.95rem;
   border-radius: 10px;
   background: linear-gradient(180deg, #272930 0%, #181a1f 100%);
   border: 2px solid #755829;
@@ -901,8 +900,8 @@ body {
 
 .word-display-window {
   text-align: center;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.25rem;
+  padding: 0.55rem 0.9rem;
+  margin-bottom: 0.7rem;
   border-radius: 8px;
   background: #0b0a09;
   border: 2px solid #4c3b20;
@@ -910,13 +909,14 @@ body {
 }
 
 .kanji {
-  font-size: clamp(1.8rem, 4.6vw, 3.1rem);
+  font-size: clamp(1.45rem, 3.1vw, 2.3rem);
   font-weight: 900;
+  line-height: 1.2;
   color: #ffb866;
   text-shadow:
     0 0 12px rgba(255, 140, 42, 0.45),
     0 2px 3px rgba(0, 0, 0, 0.9);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.2rem;
   letter-spacing: 2px;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -924,7 +924,7 @@ body {
 
 .reading {
   font-family: 'Share Tech Mono', 'Noto Sans JP', monospace;
-  font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
   color: var(--text-muted);
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -933,8 +933,34 @@ body {
 /* ---- タイプライターハンマー＆打刻ローマ字 ---- */
 .typewriter-track {
   position: relative;
-  padding-top: 1.55rem;
+  padding-top: 1.45rem;
   text-align: center;
+}
+
+.striker-rail {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(90, 74, 48, 0.2), #6f5b39 15%, #6f5b39 85%, rgba(90, 74, 48, 0.2));
+  pointer-events: none;
+}
+
+.striker-carriage {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 14px;
+  height: 11px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ebd08b, #8b601c);
+  border: 1px solid #ffe7aa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: left 0.08s ease-out, opacity 0.12s ease;
 }
 
 .striker-arm {
@@ -942,13 +968,15 @@ body {
   top: 0;
   left: 50%;
   width: 6px;
-  height: 22px;
+  height: 20px;
   margin-left: -3px;
   transform-origin: top center;
   background: linear-gradient(90deg, #b8b2a6, #5e5a52);
   border-radius: 3px;
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
+  z-index: 4;
 }
 
 .striker-head {
@@ -967,8 +995,8 @@ body {
 }
 
 @keyframes hammerStrike {
-  0% { opacity: 1; transform: translateY(-10px) scaleY(0.7); }
-  45% { opacity: 1; transform: translateY(6px) scaleY(1.15); }
+  0% { opacity: 1; transform: translateY(-9px) scaleY(0.7); }
+  45% { opacity: 1; transform: translateY(5px) scaleY(1.12); }
   100% { opacity: 0; transform: translateY(0) scaleY(0.9); }
 }
 
@@ -976,9 +1004,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   font-family: 'Share Tech Mono', monospace;
-  font-size: clamp(1.45rem, 3.8vw, 2.35rem);
+  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
   font-weight: 700;
   line-height: 1.15;
 }
@@ -1038,7 +1066,7 @@ body {
 }
 
 .console-footer {
-  margin-top: 1.15rem;
+  margin-top: 0.65rem;
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
@@ -1062,6 +1090,7 @@ body {
   gap: 1.75rem;
   align-items: stretch;
   width: 100%;
+  animation: panelMount 0.38s ease-out;
 }
 
 .main-panel {
@@ -1074,6 +1103,9 @@ body {
 }
 
 /* ---- Result Screen ---- */
+.result-panel {
+  animation: panelMount 0.38s ease-out;
+}
 .result-dashboard {
   display: flex;
   align-items: center;
@@ -1300,6 +1332,35 @@ body {
 .rank-3 td { color: #e29e6f; }
 
 /* ---- レスポンシブ ---- */
+@media (max-height: 740px) and (min-width: 769px) {
+  #root {
+    padding: 0.45rem 1.25rem 0.6rem;
+  }
+  .top-control-bar {
+    margin-bottom: 0.35rem;
+  }
+  .play-console {
+    padding: 0.75rem 1.5rem 0.85rem;
+  }
+  .console-header {
+    margin-bottom: 0.45rem;
+  }
+  .dashboard-grid {
+    margin-bottom: 0.6rem;
+  }
+  .pressure-gauge-sm .gauge-casing {
+    width: 104px;
+    height: 104px;
+  }
+  .word-plate {
+    padding: 0.7rem 1.15rem;
+  }
+  .word-display-window {
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
 @media (max-width: 768px) {
   #root {
     padding: 1rem;

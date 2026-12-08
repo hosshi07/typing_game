@@ -195,14 +195,14 @@ export const EffectsOverlay = forwardRef<EffectsOverlayHandle, Props>(function E
         ];
         for (const [cx, cy] of corners) {
           const rg = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(width, height) * 0.42);
-          rg.addColorStop(0, `rgba(255, 45, 35, ${0.42 * a})`);
-          rg.addColorStop(0.5, `rgba(220, 25, 25, ${0.16 * a})`);
+          rg.addColorStop(0, `rgba(255, 45, 35, ${0.26 * a})`);
+          rg.addColorStop(0.5, `rgba(220, 25, 25, ${0.1 * a})`);
           rg.addColorStop(1, 'rgba(220, 25, 25, 0)');
           ctx.fillStyle = rg;
           ctx.fillRect(0, 0, width, height);
         }
 
-        ctx.strokeStyle = `rgba(255, 50, 40, ${0.65 * a})`;
+        ctx.strokeStyle = `rgba(255, 50, 40, ${0.48 * a})`;
         ctx.lineWidth = 8;
         ctx.strokeRect(4, 4, width - 8, height - 8);
       }

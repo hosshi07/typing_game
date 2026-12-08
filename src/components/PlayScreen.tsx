@@ -25,9 +25,13 @@ export const PlayScreen: React.FC<Props> = ({
 }) => {
   const [isJammed, setIsJammed] = useState(false);
 
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const carriageRef = useRef<HTMLSpanElement | null>(null);
+  const strikerRef = useRef<HTMLDivElement | null>(null);
   const lastTypedCharRef = useRef<HTMLSpanElement | null>(null);
   const nextCharRef = useRef<HTMLSpanElement | null>(null);
   const prevNextPosRef = useRef<{ x: number; y: number } | null>(null);
+  const prevNextLocalPosRef = useRef<{ x: number; top: number } | null>(null);
   const lastHitSeqRef = useRef(events.hitSeq);
   const lastMissSeqRef = useRef(events.missSeq);
   const emitSparksRef = useRef(onEmitSparks);
@@ -50,19 +54,36 @@ export const PlayScreen: React.FC<Props> = ({
     return () => window.clearTimeout(timer);
   }, [events.missSeq]);
 
-  // 正解打鍵時の正確な文字座標から火花を飛ばす（単語の最後の1文字でも前フレーム座標を使用）
+  // 正解打鍵時の正確な文字座標から火花とストライカーアームを連動させる（最終文字は前フレーム座標を使用）
   useLayoutEffect(() => {
+    const trackRect = trackRef.current?.getBoundingClientRect() ?? null;
+
     if (events.hitSeq > lastHitSeqRef.current) {
       let pos: { x: number; y: number } | null = null;
+      let localPos: { x: number; top: number } | null = null;
+
       if (lastTypedCharRef.current) {
         const rect = lastTypedCharRef.current.getBoundingClientRect();
         pos = { x: rect.left + rect.width * 0.5, y: rect.top + rect.height * 0.45 };
+        if (trackRect) {
+          localPos = {
+            x: rect.left - trackRect.left + rect.width * 0.5,
+            top: rect.top - trackRect.top,
+          };
+        }
       } else if (prevNextPosRef.current) {
         pos = prevNextPosRef.current;
+        localPos = prevNextLocalPosRef.current;
       }
 
       if (pos) {
         emitSparksRef.current(pos.x, pos.y, isOverdrive);
+      }
+
+      if (strikerRef.current && localPos) {
+        strikerRef.current.style.left = `${localPos.x}px`;
+        strikerRef.current.style.top = `${Math.max(0, localPos.top - 18)}px`;
+        strikerRef.current.style.visibility = 'visible';
       }
     }
     lastHitSeqRef.current = events.hitSeq;
@@ -73,8 +94,18 @@ export const PlayScreen: React.FC<Props> = ({
         x: rect.left + rect.width * 0.5,
         y: rect.top + rect.height * 0.45,
       };
+      if (trackRect) {
+        const nextLocalX = rect.left - trackRect.left + rect.width * 0.5;
+        const nextLocalTop = rect.top - trackRect.top;
+        prevNextLocalPosRef.current = { x: nextLocalX, top: nextLocalTop };
+        if (carriageRef.current) {
+          carriageRef.current.style.left = `${nextLocalX}px`;
+          carriageRef.current.style.opacity = '1';
+        }
+      }
     } else {
       prevNextPosRef.current = null;
+      prevNextLocalPosRef.current = null;
     }
   }, [events.hitSeq, events.wordId, isOverdrive]);
 
@@ -125,6 +156,7 @@ export const PlayScreen: React.FC<Props> = ({
           redZoneStart={7}
           overdrive={isOverdrive}
           jammed={isJammed}
+          size="sm"
         />
 
         <div className="dashboard-center">
@@ -163,6 +195,7 @@ export const PlayScreen: React.FC<Props> = ({
           redZoneStart={20}
           overdrive={isOverdrive}
           jammed={isJammed}
+          size="sm"
         />
       </div>
 
@@ -191,9 +224,13 @@ export const PlayScreen: React.FC<Props> = ({
             <div className="reading">{currentWord.reading}</div>
           </div>
 
-          <div className="typewriter-track">
+          <div ref={trackRef} className="typewriter-track">
+            <div className="striker-rail" aria-hidden="true">
+              <span ref={carriageRef} className="striker-carriage" />
+            </div>
+
             {events.hitSeq > 0 && (
-              <div key={events.hitSeq} className="striker-arm is-striking" aria-hidden="true">
+              <div key={events.hitSeq} ref={strikerRef} className="striker-arm is-striking" aria-hidden="true">
                 <span className="striker-head" />
               </div>
             )}
