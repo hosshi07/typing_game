@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import type { GameStats } from '../hooks/useTypingGame';
 import { addRanking, type AddRankingResult } from '../lib/ranking';
+import { playSwitchSound } from '../lib/audio';
 import { RankingBoard } from './RankingBoard';
+import { NixieCounter } from './NixieCounter';
+import { PressureGauge } from './PressureGauge';
 
 type Props = {
   stats: GameStats;
@@ -21,6 +24,7 @@ export const ResultScreen: React.FC<Props> = ({ stats, difficulty, onRetry }) =>
     e.preventDefault();
     if (stats.basicScore <= 0 || result || isSaving) return;
 
+    playSwitchSound();
     setIsSaving(true);
     setError(null);
     try {
@@ -33,43 +37,81 @@ export const ResultScreen: React.FC<Props> = ({ stats, difficulty, onRetry }) =>
     }
   };
 
+  const handleRetryClick = () => {
+    playSwitchSound();
+    onRetry();
+  };
+
   return (
-    <div className="glass-panel result-panel">
-      <h1 className="title" style={{marginBottom: '2rem'}}>Result ({difficulty.toUpperCase()})</h1>
-      
-      <div className="result-grid">
-        <div className="result-card">
-          <div className="result-label">スコア</div>
-          <div className="result-value score-highlight">{stats.basicScore}</div>
+    <div className="factory-panel result-panel">
+      <span className="rivet rivet-tl" aria-hidden="true" />
+      <span className="rivet rivet-tr" aria-hidden="true" />
+      <span className="rivet rivet-bl" aria-hidden="true" />
+      <span className="rivet rivet-br" aria-hidden="true" />
+
+      <div className="nameplate">
+        <div className="nameplate-kicker">OPERATION REPORT // {difficulty.toUpperCase()}</div>
+        <h1 className="title">Result ({difficulty.toUpperCase()})</h1>
+      </div>
+
+      <div className="result-dashboard">
+        <div className="result-gauge-wrap">
+          <PressureGauge
+            label="AVG SPEED"
+            value={stats.averageKPS}
+            displayValue={stats.averageKPS.toFixed(2)}
+            unit="KPS"
+            max={10}
+            redZoneStart={7}
+          />
         </div>
-        <div className="result-card">
-          <div className="result-label">正しく打ったキー</div>
-          <div className="result-value">{stats.correctKeys}</div>
-        </div>
-        <div className="result-card">
-          <div className="result-label">平均キー/秒 (KPS)</div>
-          <div className="result-value">{stats.averageKPS.toFixed(2)}</div>
-        </div>
-        <div className="result-card">
-          <div className="result-label">ミスタイプ</div>
-          <div className="result-value" style={{color: 'var(--error-color)'}}>{stats.missKeys}</div>
+
+        <div className="result-grid">
+          <div className="result-card">
+            <NixieCounter
+              label="FINAL SCORE"
+              value={String(stats.basicScore).padStart(5, '0')}
+              variant="amber"
+              size="lg"
+            />
+          </div>
+          <div className="result-card">
+            <NixieCounter
+              label="CORRECT KEYS"
+              value={String(stats.correctKeys).padStart(4, '0')}
+              variant="amber"
+              size="md"
+            />
+          </div>
+          <div className="result-card">
+            <NixieCounter
+              label="MISS / JAM"
+              value={String(stats.missKeys).padStart(3, '0')}
+              variant={stats.missKeys > 0 ? 'danger' : 'amber'}
+              size="md"
+            />
+          </div>
         </div>
       </div>
 
       {!result && stats.basicScore > 0 ? (
         <>
           <form className="ranking-form" onSubmit={handleRegister}>
-            <input 
-              type="text" 
-              placeholder="名前を入力してランキングに登録" 
+            <input
+              type="text"
+              placeholder="識別名を入力して台帳に刻印"
               value={name}
               onChange={e => setName(e.target.value)}
               className="ranking-input"
               maxLength={15}
               disabled={isSaving}
             />
-            <button type="submit" className="btn secondary" disabled={isSaving}>
-              {isSaving ? '保存中...' : '登録する'}
+            <button type="submit" className="mech-btn mech-btn-brass mech-btn-inline" disabled={isSaving}>
+              <span className="rivet rivet-tl" aria-hidden="true" />
+              <span className="rivet rivet-tr" aria-hidden="true" />
+              <span className="rivet rivet-bl" aria-hidden="true" />
+              <span className="rivet rivet-br" aria-hidden="true" />
+              {isSaving ? '刻印中...' : '登録する'}
             </button>
           </form>
           {error && <p className="ranking-error" role="alert">{error}</p>}
@@ -83,16 +125,22 @@ export const ResultScreen: React.FC<Props> = ({ stats, difficulty, onRetry }) =>
               今回のスコアはトップ{RANKING_SIZE}圏外のため、ランキングには載りませんでした。
             </p>
           )}
-          <RankingBoard 
-            difficulty={difficulty} 
+          <RankingBoard
+            difficulty={difficulty}
             targetId={result.entryId}
             initialRanking={result.ranking}
           />
         </div>
       ) : null}
 
-      <div style={{marginTop: '2rem'}}>
-        <button className="btn primary" onClick={onRetry}>タイトルへ戻る</button>
+      <div style={{ marginTop: '2rem' }}>
+        <button type="button" className="mech-btn mech-btn-iron" onClick={handleRetryClick}>
+          <span className="rivet rivet-tl" aria-hidden="true" />
+          <span className="rivet rivet-tr" aria-hidden="true" />
+          <span className="rivet rivet-bl" aria-hidden="true" />
+          <span className="rivet rivet-br" aria-hidden="true" />
+          タイトルへ戻る
+        </button>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { DIFFICULTIES } from '../data/config';
+import { playSwitchSound } from '../lib/audio';
 import { RankingBoard } from './RankingBoard';
 
 type Props = {
@@ -9,32 +10,68 @@ type Props = {
 export const StartScreen: React.FC<Props> = ({ onStart }) => {
   const [rankingDiff, setRankingDiff] = useState('normal');
 
+  const handleStartClick = (diffId: string) => {
+    playSwitchSound();
+    onStart(diffId);
+  };
+
+  const handleTabClick = (diffId: string) => {
+    playSwitchSound();
+    setRankingDiff(diffId);
+  };
+
   return (
     <div className="start-container">
-      <div className="glass-panel main-panel">
-        <h1 className="title">B@Home Typing</h1>
-        <p className="subtitle">難易度とかをキメてタイピングをしよう</p>
-        
+      <div className="factory-panel main-panel">
+        <span className="rivet rivet-tl" aria-hidden="true" />
+        <span className="rivet rivet-tr" aria-hidden="true" />
+        <span className="rivet rivet-bl" aria-hidden="true" />
+        <span className="rivet rivet-br" aria-hidden="true" />
+
+        <div className="nameplate">
+          <div className="nameplate-kicker">MECHANICAL FACTORY // UNIT-01</div>
+          <h1 className="title">B@Home Typing</h1>
+        </div>
+        <p className="subtitle">稼働ライン（難易度）を選択して、蒸気機関を起動せよ</p>
+
         <div className="difficulty-buttons">
-          {DIFFICULTIES.map(diff => (
-            <button 
-              key={diff.id} 
-              className="btn" 
-              onClick={() => onStart(diff.id)}
+          {DIFFICULTIES.map((diff, idx) => (
+            <button
+              key={diff.id}
+              type="button"
+              className="mech-btn mech-btn-brass"
+              onClick={() => handleStartClick(diff.id)}
             >
-              {diff.name} ({diff.timeLimit}秒)
+              <span className="rivet rivet-tl" aria-hidden="true" />
+              <span className="rivet rivet-tr" aria-hidden="true" />
+              <span className="rivet rivet-bl" aria-hidden="true" />
+              <span className="rivet rivet-br" aria-hidden="true" />
+              <span className="mech-btn-code">LINE-0{idx + 1}</span>
+              <span className="mech-btn-label">{diff.name}</span>
+              <span className="mech-btn-time">{diff.timeLimit}s</span>
             </button>
           ))}
         </div>
+
+        <div className="factory-specs">
+          <span>20+ COMBO: OVERDRIVE</span>
+          <span>WORD CLEAR: STEAM RELEASE</span>
+        </div>
       </div>
-      
-      <div className="glass-panel ranking-panel">
+
+      <div className="factory-panel ranking-panel">
+        <span className="rivet rivet-tl" aria-hidden="true" />
+        <span className="rivet rivet-tr" aria-hidden="true" />
+        <span className="rivet rivet-bl" aria-hidden="true" />
+        <span className="rivet rivet-br" aria-hidden="true" />
+
         <div className="ranking-tabs">
           {DIFFICULTIES.map(diff => (
             <button
               key={diff.id}
-              className={`ranking-tab ${rankingDiff === diff.id ? 'active' : ''}`}
-              onClick={() => setRankingDiff(diff.id)}
+              type="button"
+              className={`mech-tab ${rankingDiff === diff.id ? 'active' : ''}`}
+              onClick={() => handleTabClick(diff.id)}
             >
               {diff.name}
             </button>
@@ -45,5 +82,3 @@ export const StartScreen: React.FC<Props> = ({ onStart }) => {
     </div>
   );
 };
-
-

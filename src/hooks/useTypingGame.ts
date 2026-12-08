@@ -19,12 +19,27 @@ export type RomajiView = {
   untyped: string;
 };
 
+// 機械演出のトリガー用連番カウンタ
+export type MachineEvents = {
+  hitSeq: number;
+  missSeq: number;
+  wordClearSeq: number;
+  wordId: number;
+};
+
 const INITIAL_STATS: GameStats = {
   correctKeys: 0,
   missKeys: 0,
   averageKPS: 0,
   basicScore: 0,
   combo: 0,
+};
+
+const INITIAL_EVENTS: MachineEvents = {
+  hitSeq: 0,
+  missSeq: 0,
+  wordClearSeq: 0,
+  wordId: 0,
 };
 
 // Fisher-Yates シャッフル（sort + Math.random は偏りが出るため使わない）
@@ -56,6 +71,7 @@ export function useTypingGame() {
   const [romaji, setRomaji] = useState<RomajiView>({ typed: '', untyped: '' });
   const [timeLeft, setTimeLeft] = useState(0);
   const [stats, setStats] = useState<GameStats>(INITIAL_STATS);
+  const [events, setEvents] = useState<MachineEvents>(INITIAL_EVENTS);
   const [imeWarning, setImeWarning] = useState(false);
 
   // ---- ゲーム進行用の値（キー入力ハンドラから常に最新値を参照するため ref で保持） ----
@@ -120,6 +136,7 @@ export function useTypingGame() {
     sessionRef.current = session;
     setCurrentWord(word);
     setRomaji(toRomajiView(session));
+    setEvents(prev => ({ ...prev, wordId: prev.wordId + 1 }));
   }, []);
 
   // 難易度ごとの単語リストと制限時間は、開始時に引数で受け取る
@@ -136,6 +153,7 @@ export function useTypingGame() {
     gameStateRef.current = 'playing';
 
     setStats(INITIAL_STATS);
+    setEvents(INITIAL_EVENTS);
     setTimeLeft(timeLimit);
     setImeWarning(false);
     setGameState('playing');
@@ -199,9 +217,15 @@ export function useTypingGame() {
       // 単語を打ち終わったか
       if (session.isFinished()) {
         playFinishSound();
+        setEvents(prev => ({
+          ...prev,
+          hitSeq: prev.hitSeq + 1,
+          wordClearSeq: prev.wordClearSeq + 1,
+        }));
         nextWord();
       } else {
-        playTypeSound();
+        playTypeSound(combo);
+        setEvents(prev => ({ ...prev, hitSeq: prev.hitSeq + 1 }));
         setRomaji(toRomajiView(session));
       }
     } else {
@@ -212,6 +236,7 @@ export function useTypingGame() {
         missKeys: prev.missKeys + 1,
         combo: 0,
       }));
+      setEvents(prev => ({ ...prev, missSeq: prev.missSeq + 1 }));
     }
   }, [endGame, nextWord]);
 
@@ -237,6 +262,7 @@ export function useTypingGame() {
     romaji,
     timeLeft,
     stats: { ...stats, averageKPS: currentKPS },
+    events,
     imeWarning,
     startGame,
     resetGame,
