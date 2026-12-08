@@ -5,40 +5,33 @@ export type RankingEntry = {
   date: string;
 };
 
+export type AddRankingResult = {
+  ranking: RankingEntry[];
+  entryId: string;
+  rank: number; // 今回のスコアの順位（トップ10圏外なら 10 より大きい）
+};
+
+// 取得に失敗した場合は例外を投げる（呼び出し側でエラー表示する）
 export async function getRanking(difficulty: string): Promise<RankingEntry[]> {
-  try {
-    const response = await fetch(`/api/ranking/${difficulty}`);
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    const data = await response.json();
-    return data;
-  } catch (e) {
-    console.error('Failed to load ranking from server:', e);
-    return [];
+  const response = await fetch(`/api/ranking/${encodeURIComponent(difficulty)}`);
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`);
   }
+  return response.json();
 }
 
-export async function addRanking(name: string, score: number, difficulty: string): Promise<RankingEntry[]> {
-  try {
-    const response = await fetch(`/api/ranking/${difficulty}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ name, score }),
-    });
-    
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    
-    const data = await response.json();
-    return data;
-  } catch (e) {
-    console.error('Failed to save ranking to server:', e);
-    return [];
+// 登録に失敗した場合は例外を投げる（呼び出し側でエラー表示する）
+export async function addRanking(name: string, score: number, difficulty: string): Promise<AddRankingResult> {
+  const response = await fetch(`/api/ranking/${encodeURIComponent(difficulty)}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ name, score }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`);
   }
+  return response.json();
 }
-
-

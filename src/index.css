@@ -176,6 +176,30 @@ body {
   text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
 }
 
+.ime-warning {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--error-color);
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--error-color);
+  font-weight: bold;
+  text-align: center;
+}
+
+.ranking-error {
+  text-align: center;
+  color: var(--error-color);
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.ranking-note {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
 /* Result Screen */
 .result-grid {
   display: grid;

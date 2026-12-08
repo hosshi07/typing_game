@@ -3,34 +3,27 @@ import { StartScreen } from './components/StartScreen';
 import { PlayScreen } from './components/PlayScreen';
 import { ResultScreen } from './components/ResultScreen';
 import { useTypingGame } from './hooks/useTypingGame';
-import { WORDS, DIFFICULTIES } from './data/config';
+import { getDifficulty, getWordsForDifficulty } from './data/config';
 
 function App() {
   const [selectedDiff, setSelectedDiff] = useState('normal');
-  const config = DIFFICULTIES.find(d => d.id === selectedDiff) || DIFFICULTIES[1];
-  let wordsList = WORDS[selectedDiff] || WORDS['normal'];
-  if (selectedDiff === 'normal') {
-    wordsList = [...(WORDS['easy'] || []), ...(WORDS['normal'] || [])];
-  } else if (selectedDiff === 'hard') {
-    wordsList = [...(WORDS['normal'] || []), ...(WORDS['hard'] || [])];
-  }
 
   const {
     gameState,
-    session,
     currentWord,
+    romaji,
     timeLeft,
     stats,
+    imeWarning,
     startGame,
     resetGame
-  } = useTypingGame(wordsList, config.timeLimit);
+  } = useTypingGame();
 
   const handleStart = (diffId: string) => {
-    setSelectedDiff(diffId);
-    // 難易度設定の反映を待ってからスタート
-    setTimeout(() => {
-      startGame();
-    }, 0);
+    // 選択された難易度の設定をその場で解決して渡す
+    const config = getDifficulty(diffId);
+    setSelectedDiff(config.id);
+    startGame(getWordsForDifficulty(config.id), config.timeLimit);
   };
 
   return (
@@ -39,12 +32,13 @@ function App() {
         <StartScreen onStart={handleStart} />
       )}
       
-      {gameState === 'playing' && session && currentWord && (
+      {gameState === 'playing' && currentWord && (
         <PlayScreen 
-          session={session} 
+          romaji={romaji}
           currentWord={currentWord} 
           timeLeft={timeLeft} 
           stats={stats} 
+          imeWarning={imeWarning}
         />
       )}
       

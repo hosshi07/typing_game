@@ -1,19 +1,16 @@
 import React from 'react';
-import { TypingSession } from '../lib/romajiParser';
 import type { Word } from '../data/config';
-import type { GameStats } from '../hooks/useTypingGame';
+import type { GameStats, RomajiView } from '../hooks/useTypingGame';
 
 type Props = {
-  session: TypingSession;
+  romaji: RomajiView;
   currentWord: Word;
   timeLeft: number;
   stats: GameStats;
+  imeWarning: boolean;
 };
 
-export const PlayScreen: React.FC<Props> = ({ session, currentWord, timeLeft, stats }) => {
-  const typed = session.getTypedRomaji();
-  const untyped = session.getRemainingRomaji();
-
+export const PlayScreen: React.FC<Props> = ({ romaji, currentWord, timeLeft, stats, imeWarning }) => {
   return (
     <div className="glass-panel">
       <div className="stats-bar">
@@ -27,13 +24,19 @@ export const PlayScreen: React.FC<Props> = ({ session, currentWord, timeLeft, st
         <div>KPS: {stats.averageKPS.toFixed(1)}</div>
       </div>
 
+      {imeWarning && (
+        <div className="ime-warning" role="alert">
+          日本語入力がONになっています。半角英数入力に切り替えてください。
+        </div>
+      )}
+
       <div className="word-display">
         <div className="kanji">{currentWord.display}</div>
         <div className="reading">{currentWord.reading}</div>
         
         <div className="romaji-container">
-          <span className="typed">{typed}</span>
-          <span className="untyped">{untyped}</span>
+          <span className="typed">{romaji.typed}</span>
+          <span className="untyped">{romaji.untyped}</span>
         </div>
       </div>
     </div>

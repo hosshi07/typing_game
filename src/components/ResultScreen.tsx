@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { GameStats } from '../hooks/useTypingGame';
-import { addRanking } from '../lib/ranking';
+import { addRanking, type AddRankingResult } from '../lib/ranking';
 import { RankingBoard } from './RankingBoard';
 
 type Props = {
@@ -9,17 +9,26 @@ type Props = {
   onRetry: () => void;
 };
 
+const RANKING_SIZE = 10;
+
 export const ResultScreen: React.FC<Props> = ({ stats, difficulty, onRetry }) => {
   const [name, setName] = useState('');
-  const [registered, setRegistered] = useState(false);
+  const [result, setResult] = useState<AddRankingResult | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (stats.basicScore > 0 && !registered && !isSaving) {
-      setIsSaving(true);
-      await addRanking(name, stats.basicScore, difficulty);
-      setRegistered(true);
+    if (stats.basicScore <= 0 || result || isSaving) return;
+
+    setIsSaving(true);
+    setError(null);
+    try {
+      setResult(await addRanking(name, stats.basicScore, difficulty));
+    } catch (err) {
+      console.error('Failed to save ranking to server:', err);
+      setError('ランキングの登録に失敗しました。時間をおいてもう一度お試しください。');
+    } finally {
       setIsSaving(false);
     }
   };
@@ -47,28 +56,37 @@ export const ResultScreen: React.FC<Props> = ({ stats, difficulty, onRetry }) =>
         </div>
       </div>
 
-      {!registered && stats.basicScore > 0 ? (
-        <form className="ranking-form" onSubmit={handleRegister}>
-          <input 
-            type="text" 
-            placeholder="名前を入力してランキングに登録" 
-            value={name}
-            onChange={e => setName(e.target.value)}
-            className="ranking-input"
-            maxLength={15}
-            disabled={isSaving}
-          />
-          <button type="submit" className="btn secondary" disabled={isSaving}>
-            {isSaving ? '保存中...' : '登録する'}
-          </button>
-        </form>
-      ) : registered ? (
+      {!result && stats.basicScore > 0 ? (
+        <>
+          <form className="ranking-form" onSubmit={handleRegister}>
+            <input 
+              type="text" 
+              placeholder="名前を入力してランキングに登録" 
+              value={name}
+              onChange={e => setName(e.target.value)}
+              className="ranking-input"
+              maxLength={15}
+              disabled={isSaving}
+            />
+            <button type="submit" className="btn secondary" disabled={isSaving}>
+              {isSaving ? '保存中...' : '登録する'}
+            </button>
+          </form>
+          {error && <p className="ranking-error" role="alert">{error}</p>}
+        </>
+      ) : result ? (
         <div className="ranking-section">
-          <p className="ranking-success">ランキングに登録しました！</p>
+          {result.rank <= RANKING_SIZE ? (
+            <p className="ranking-success">ランキングに登録しました！（{result.rank}位）</p>
+          ) : (
+            <p className="ranking-note">
+              今回のスコアはトップ{RANKING_SIZE}圏外のため、ランキングには載りませんでした。
+            </p>
+          )}
           <RankingBoard 
             difficulty={difficulty} 
-            targetName={name} 
-            targetScore={stats.basicScore} 
+            targetId={result.entryId}
+            initialRanking={result.ranking}
           />
         </div>
       ) : null}
@@ -79,5 +97,3 @@ export const ResultScreen: React.FC<Props> = ({ stats, difficulty, onRetry }) =>
     </div>
   );
 };
-
-

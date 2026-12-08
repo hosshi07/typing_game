@@ -86,3 +86,21 @@ export const WORDS: Record<string, Word[]> = {
     { display: "メンヘラなaiと共依存になりたい", reading: "めんへらなaiときょういぞんになりたい" }
   ],
 };
+
+// 難易度IDから設定を取得（不明なIDの場合は normal）
+export function getDifficulty(id: string): Difficulty {
+  return DIFFICULTIES.find(d => d.id === id) ?? DIFFICULTIES[1];
+}
+
+// 難易度ごとの出題単語リスト（normal は easy を、hard は normal を含む）
+export function getWordsForDifficulty(id: string): Word[] {
+  switch (id) {
+    case 'easy':
+      return WORDS.easy;
+    case 'hard':
+      return [...WORDS.normal, ...WORDS.hard];
+    case 'normal':
+    default:
+      return [...WORDS.easy, ...WORDS.normal];
+  }
+}
